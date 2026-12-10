@@ -40,6 +40,12 @@ D1-Grup/
 └── docs/           # shared notes
 ```
 
+## Documents
+
+- [FAQ](FAQ.md)
+- [Privacy Policy](PRIVACY.md)
+- [Terms of Use](TERMS.md)
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). © 2026 D1-Grup contributors.
