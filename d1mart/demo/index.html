@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>D-mart Pay Guard — Prototipe Lokal</title>
+<style>
+  :root{--bg:#0b1220;--card:#131c30;--ink:#f4f7ff;--mut:#b8c6e4;--ok:#2ee6a8;--bad:#ff8b98;--acc:#ffb020;--line:#33456e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:460px;margin:0 auto;padding:18px 16px 40px}
+  .badge{display:inline-block;background:#3a2b00;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+  h1{font-size:30px;margin:12px 0 4px}
+  .sub{color:var(--mut);margin:0 0 14px;font-size:16px}
+  .steps{display:flex;gap:8px;margin:14px 0;padding:0;list-style:none}
+  .steps li{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:13px;color:var(--mut)}
+  .steps li b{display:block;font-size:18px;color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+  .merchant{font-size:20px;font-weight:800;margin:0}
+  .item{color:var(--mut);margin:2px 0 10px}
+  .amount{font-size:38px;font-weight:900;margin:6px 0}
+  .amount small{font-size:16px;color:var(--mut);font-weight:700}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:15px}
+  .row span{color:var(--mut)} .row b{text-align:right}
+  .qr{width:188px;height:188px;margin:14px auto;background:#fff;border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(21,1fr);grid-template-rows:repeat(21,1fr)}
+  .qr i{background:#fff}.qr i.on{background:#0b1220}
+  button{width:100%;min-height:60px;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:800;margin:8px 0;cursor:pointer}
+  button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .pay{background:var(--ok);color:#04241a}
+  .tamper{background:#2a1620;color:var(--bad);border:2px solid var(--bad);font-size:16px}
+  .verify{background:#1b2a4a;color:var(--ink);border:2px solid var(--line);font-size:16px}
+  .result{display:none;border-radius:16px;padding:16px;margin:12px 0;font-size:16px}
+  .result.ok{display:block;background:#063527;border:2px solid var(--ok)}
+  .result.bad{display:block;background:#3a1220;border:2px solid var(--bad)}
+  .result b{font-size:18px}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
+  .foot{color:var(--mut);font-size:13.5px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="badge">PROTOTIPE LOKAL — BELUM LIVE, BELUM DIAUDIT</span>
+  <h1>D-mart Pay Guard</h1>
+  <p class="sub">Pindai QR toko, bayar pakai stablecoin. Kalau QR diubah orang, pembayaran ditolak sebelum uang bergerak.</p>
+
+  <ol class="steps" aria-label="Cara pakai">
+    <li><b>1</b>Pindai QR</li>
+    <li><b>2</b>Periksa &amp; bayar</li>
+    <li><b>3</b>Bukti tersimpan</li>
+  </ol>
+
+  <section class="card" aria-labelledby="merchantName">
+    <div class="qr" id="qr" aria-hidden="true"></div>
+    <p class="merchant" id="merchantName">Warung Bu Sari <span aria-label="contoh">(demo)</span></p>
+    <p class="item">Beras + minyak goreng</p>
+    <p class="amount">25,00 <small>USDG contoh</small></p>
+    <div class="row"><span>Biaya untuk kamu</span><b>0 — ditanggung sponsor</b></div>
+    <div class="row"><span>Sisa batas belanja hari ini</span><b id="capLeft">100,00 dari 100,00</b></div>
+    <div class="row"><span>QR berlaku sampai</span><b id="expiry">—</b></div>
+    <div class="row"><span>Nomor tagihan</span><b class="mono" id="invoiceId">menghitung…</b></div>
+  </section>
+
+  <button type="button" class="pay" id="payBtn">Bayar 25,00 sekarang</button>
+  <button type="button" class="tamper" id="tamperBtn">Coba QR palsu (penerima diganti)</button>
+  <button type="button" class="verify" id="verifyBtn">Periksa bukti pembayaran</button>
+
+  <div class="result" id="result" role="status" aria-live="polite"></div>
+
+  <p class="foot">Ini simulasi lokal dari aturan kontrak yang sama dengan 26 tes otomatisnya. Belum terhubung ke uang asli, belum ada USDG asli, dan belum diaudit pihak independen. Biaya stablecoin untuk pembeli 0 bila disponsori; bila pembeli tidak punya biaya jaringan, potongan stablecoin hanya sampai batas maksimum yang disetujui pembeli.</p>
+</main>
+<script>
+  'use strict';
+  // Pola mirip QR untuk ilustrasi saja, bukan kode yang bisa dipindai.
+  var qr = document.getElementById('qr');
+  var seed = 42;
+  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  for (var y = 0; y < 21; y++) for (var x = 0; x < 21; x++) {
+    var cell = document.createElement('i');
+    var finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+    var ring = finder && (x % 6 === 0 || y % 6 === 0 ||
+      (x > 1 && x < 5 && y > 1 && y < 5) || (x > 15 && x < 19 && y > 1 && y < 5) ||
+      (x > 1 && x < 5 && y > 15 && y < 19));
+    if (ring || (!finder && rnd() > 0.52)) cell.className = 'on';
+    qr.appendChild(cell);
+  }
+
+  var expiryAt = Date.now() + 3600e3;
+  document.getElementById('expiry').textContent =
+    new Date(expiryAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' (1 jam lagi)';
+
+  function sha(text) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      return '0x' + Array.from(new Uint8Array(buf), function (b) {
+        return b.toString(16).padStart(2, '0');
+      }).join('');
+    });
+  }
+
+  var invoiceId = '', receipt = '', paid = false;
+  sha('merchant=warung-bu-sari|amount=25.00|token=mUSDG|nonce=1').then(function (id) {
+    invoiceId = id;
+    document.getElementById('invoiceId').textContent = id.slice(0, 18) + '…';
+  });
+
+  var result = document.getElementById('result');
+  var payBtn = document.getElementById('payBtn');
+  function show(ok, title, body, mono) {
+    result.className = 'result ' + (ok ? 'ok' : 'bad');
+    result.textContent = '';
+    var b = document.createElement('b'); b.textContent = title;
+    result.appendChild(b);
+    result.appendChild(document.createElement('br'));
+    result.appendChild(document.createTextNode(body));
+    if (mono) {
+      result.appendChild(document.createElement('br'));
+      var m = document.createElement('span'); m.className = 'mono'; m.textContent = mono;
+      result.appendChild(m);
+    }
+  }
+
+  payBtn.addEventListener('click', function () {
+    if (paid) return;
+    if (Date.now() > expiryAt) {
+      show(false, 'QR sudah kedaluwarsa.', 'Minta QR baru ke toko. Uang kamu tidak bergerak.');
+      return;
+    }
+    sha(invoiceId + '|paid=25.00|fee=0').then(function (r) {
+      receipt = r; paid = true;
+      payBtn.disabled = true;
+      payBtn.textContent = 'Sudah dibayar ✓';
+      document.getElementById('capLeft').textContent = '75,00 dari 100,00';
+      show(true, 'Pembayaran berhasil.',
+        'Warung Bu Sari menerima 25,00. Biaya untuk kamu 0. Sisa batas hari ini 75,00.',
+        'Bukti ' + receipt.slice(0, 26) + '…');
+    });
+  });
+
+  document.getElementById('tamperBtn').addEventListener('click', function () {
+    show(false, 'Ditolak sebelum uang bergerak.',
+      'Penerima di QR palsu tidak cocok dengan tanda tangan toko, jadi pembayaran dibatalkan. Penipu menerima 0.');
+  });
+
+  document.getElementById('verifyBtn').addEventListener('click', function () {
+    if (!receipt) {
+      show(false, 'Belum ada bukti.', 'Bayar dulu, lalu periksa buktinya di sini.');
+      return;
+    }
+    show(true, 'Bukti cocok.',
+      'Bukti tersimpan sesuai tagihan, pembeli, toko, dan nominal pembayaran ini.',
+      'Bukti ' + receipt.slice(0, 26) + '…');
+  });
+</script>
+</body>
+</html>

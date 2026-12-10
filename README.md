@@ -14,7 +14,7 @@ small repositories.
 | Folder | Product | Idea | Status |
 | --- | --- | --- | --- |
 | [`d1-guard/`](d1-guard/) | D1 Guard | Check a token/contract before signing: honeypot, liquidity, authority and web-risk warnings | Concept / prototype planning |
-| [`d1mart/`](d1mart/) | D1Mart | Everyday goods/services paid with stablecoins via QR, with clear fee quotes | Concept / prototype planning |
+| [`d1mart/`](d1mart/) | D1Mart | Everyday goods/services paid with stablecoins via QR, with clear fee quotes | Testnet prototype: Pay Guard on Arbitrum Sepolia, 26 tests |
 | [`d1-ai/`](d1-ai/) | D1 AI | AI agent help with user-approved spending limits and receipts | Concept / prototype planning |
 | [`d1-finance/`](d1-finance/) | D1 Finance | Simple finance tools: budgets, payment records, fee transparency | Concept / prototype planning |
 | [`d1-social/`](d1-social/) | D1 Social | Community and social features for D1 users | Concept / prototype planning |
