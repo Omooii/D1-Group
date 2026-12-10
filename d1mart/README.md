@@ -1,6 +1,6 @@
 # D1Mart
 
-Part of **D1-Grup (Daily One Group)**.
+Part of **D1-Group (Daily One Group)**.
 
 Idea: everyday goods and services paid with stablecoins via QR, with several
 payment-asset choices and a clear fee quote before paying.

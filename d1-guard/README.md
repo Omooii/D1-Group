@@ -1,6 +1,6 @@
 # D1 Guard
 
-Part of **D1-Grup (Daily One Group)**.
+Part of **D1-Group (Daily One Group)**.
 
 Idea: before entering a project, check the contract/mint address first —
 honeypot risk, low liquidity, mint/freeze authority, holder concentration,

@@ -1,6 +1,6 @@
 # D1 Finance
 
-Part of **D1-Grup (Daily One Group)**.
+Part of **D1-Group (Daily One Group)**.
 
 Idea: simple finance tools — budgets, payment records, and transparent fees —
 for everyday users.

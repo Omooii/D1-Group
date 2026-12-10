@@ -1,14 +1,14 @@
-# D1-Grup — FAQ
+# D1-Group — FAQ
 
 **Last updated:** 10 December 2026
 
-## What is D1-Grup?
+## What is D1-Group?
 
-D1-Grup means **Daily One Group**. It is a single monorepo for the D1
+D1-Group means **Daily One Group**. It is a single monorepo for the D1
 product ideas: D1 Guard, D1Mart, D1 AI, D1 Finance, D1 Social, and
 D1 Analytics.
 
-## Is D1-Grup a live company or financial service?
+## Is D1-Group a live company or financial service?
 
 No. This is an early prototype / concept monorepo for hackathon and
 product exploration. Nothing here is a live company, bank, exchange, or
@@ -39,10 +39,10 @@ real funds. Any future feature involving real payments would need its
 own security review, legal/regulatory check, and explicit user approval
 before use — and would be labelled clearly before anyone relied on it.
 
-## Will D1-Grup ever ask for my seed phrase or private key?
+## Will D1-Group ever ask for my seed phrase or private key?
 
 Never. Do not share a seed phrase, private key, password, or one-time
-code with anyone claiming to represent D1-Grup. Safety first: warn
+code with anyone claiming to represent D1-Group. Safety first: warn
 before signing.
 
 ## Are fees charged?

@@ -1,4 +1,4 @@
-# D1-Grup — Daily One Group
+# D1-Group — Daily One Group
 
 D1 means **Daily One Group**: one home for the D1 product ideas, kept in a
 single monorepo so hackathon and prototype work does not scatter across many
@@ -30,7 +30,7 @@ small repositories.
 ## Repository layout
 
 ```text
-D1-Grup/
+D1-Group/
 ├── d1-guard/       # D1 Guard
 ├── d1mart/         # D1Mart
 ├── d1-ai/          # D1 AI
@@ -48,4 +48,4 @@ D1-Grup/
 
 ## License
 
-MIT — see [LICENSE](LICENSE). © 2026 D1-Grup contributors.
+MIT — see [LICENSE](LICENSE). © 2026 D1-Group contributors.

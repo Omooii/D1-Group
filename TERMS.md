@@ -1,10 +1,10 @@
-# D1-Grup — Terms of Use
+# D1-Group — Terms of Use
 
 **Last updated:** 10 December 2026
 
 ## What this is
 
-D1-Grup (**Daily One Group**) is an early prototype / concept monorepo
+D1-Group (**Daily One Group**) is an early prototype / concept monorepo
 containing product ideas and hackathon/prototype work: D1 Guard,
 D1Mart, D1 AI, D1 Finance, D1 Social, and D1 Analytics.
 
@@ -28,8 +28,8 @@ You may read, clone, and reuse this repository under the MIT License
 (see [LICENSE](LICENSE)). You must not:
 
 - present this prototype as a live, audited, or regulated service;
-- use the D1-Grup name to solicit funds, seed phrases, private keys,
-  passwords, or one-time codes — D1-Grup never asks for these;
+- use the D1-Group name to solicit funds, seed phrases, private keys,
+  passwords, or one-time codes — D1-Group never asks for these;
 - remove the honest-status labels (prototype / testnet / simulation /
   inactive) when redistributing modified versions in a way that
   misleads users about what is live.

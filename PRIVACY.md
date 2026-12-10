@@ -1,26 +1,26 @@
-# D1-Grup — Privacy Policy
+# D1-Group — Privacy Policy
 
 **Last updated:** 10 December 2026
 
 ## Scope
 
-This policy covers the **D1-Grup (Daily One Group) prototype
-repository** and its documentation. D1-Grup is an early prototype /
+This policy covers the **D1-Group (Daily One Group) prototype
+repository** and its documentation. D1-Group is an early prototype /
 concept monorepo — not a live company, bank, exchange, or audited
-financial service. There is no live D1-Grup service collecting user
+financial service. There is no live D1-Group service collecting user
 accounts, funds, or personal data through this repository.
 
 ## What this repository collects
 
 Nothing. Reading or cloning this repository does not send personal
-data to D1-Grup. The code and documents here contain no analytics,
+data to D1-Group. The code and documents here contain no analytics,
 tracking, or telemetry that report back to the maintainers.
 
 If you interact with this repository on GitHub (for example by opening
 an issue or pull request), GitHub processes that activity under
 [GitHub's own privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
 Do not post seed phrases, private keys, passwords, one-time codes, or
-other secrets in issues, pull requests, or commits — D1-Grup will never
+other secrets in issues, pull requests, or commits — D1-Group will never
 ask for them.
 
 ## Future prototypes and demos

@@ -1,6 +1,6 @@
-# D1-Grup docs
+# D1-Group docs
 
-Shared notes for the D1-Grup (Daily One Group) monorepo.
+Shared notes for the D1-Group (Daily One Group) monorepo.
 
 - D1 Guard, D1Mart, D1 AI, D1 Finance, D1 Social, and D1 Analytics live in
   one repository to keep hackathon/prototype work in one place.
